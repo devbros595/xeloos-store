@@ -1,0 +1,41 @@
+
+XELOOS - PAYMENT CONFIRMATION
+
+Hello {{ customer_name }},
+
+Thank you for shopping with Xeloos!
+
+Your payment has been successfully received and your order is confirmed.
+
+ORDER DETAILS
+--------------------------------
+Order Number: #{{ order.order_id }}
+Order Date: {{ order.created_at|date:"M d, Y H:i" }}
+Payment Method: {{ order.get_payment_method_display }}
+Payment Status: PAID
+
+ITEMS ORDERED
+--------------------------------
+{% for item in items %}
+{{ item.product_name }}
+Quantity: {{ item.quantity }}
+Price: NGN {{ item.product_price|floatformat:2 }}
+
+{% endfor %}
+
+DELIVERY FEE: NGN {{ order.delivery_fee|floatformat:2 }}
+
+TOTAL PAID: NGN {{ order.total_price|floatformat:2 }}
+
+DELIVERY INFORMATION
+--------------------------------
+Delivery Method: {{ order.delivery_method|default:"Digital Delivery" }}
+
+Delivery Address:
+{{ order.address }}
+{{ order.city }}, {{ order.state }}
+
+Thank you for choosing Xeloos!
+
+Best regards,
+The Xeloos Team

@@ -1,0 +1,1005 @@
+{% extends 'base.html' %} {% load static %} {% block title %}
+<title>Xeloos | Break Digital Barriers</title>
+{% endblock %} {% block content %}
+<main class="index-main">
+  {% include "includes/hero.html" %}
+  <section class="features-section border-0 shadow-sm" data-aos="fade-right" data-aos-delay="100">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-3">
+          <div class="features-item">
+            <div class="features-icon">
+              <i class="fa-solid fa-globe" style="color: #7a001f"></i>
+            </div>
+            <div class="features-text">
+              <span>90+ Countries</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="features-item">
+            <div class="features-icon">
+              <i class="fa-solid fa-bolt" style="color: #7a001f"></i>
+            </div>
+            <div class="features-text">
+              <span>Instant Connectivity</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="features-item">
+            <div class="features-icon">
+              <i class="fa-solid fa-sim-card" style="color: #7a001f"></i>
+            </div>
+            <div class="features-text">
+              <span>Physical SIM & eSIM</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="features-item">
+            <div class="features-icon">
+              <i class="fa-solid fa-shield" style="color: #7a001f"></i>
+            </div>
+            <div class="features-text">
+              <span>Trusted Networks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="promo-banner1" data-aos="fade-right" data-aos-delay="200">
+    <div class="container">
+      <div class="promo-text">
+        <span class="promo-badge"> GLOBAL BY DESIGN </span>
+
+        <h1 class="promo-title">Connect without Boundaries</h1>
+
+        <p class="promo-description">
+          Stay connected in 90+ countries with reliable 4G/5G networks wherever
+          you go.
+        </p>
+
+        <div class="promo-buttons">
+          <a href="{% url 'store-category' %}" class="btn btn-lg">
+            Explore Coverage
+
+            <i class="fas fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="service-provider-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="carousel-wrapper">
+      <div class="carousel-slider">
+        <img src="{% static 'store/img/Lyca_Logo.png' %}" alt="Lyca_Logo" />
+        <img src="{% static 'store/img/Three_Logo.png' %}" alt="Three_Logo" />
+        <img
+          src="{% static 'store/img/T-Mobile_Logo.png' %}"
+          alt="T-Mobile_Logo"
+        />
+        <img
+          src="{% static 'store/img/SmarTone_Logo.png' %}"
+          alt="SmarTone_Logo"
+        />
+        <img src="{% static 'store/img/Optus_Logo.png' %}" alt="Optus_Logo" />
+        <img
+          src="{% static 'store/img/Virgin_Mobile_Logo.png' %}"
+          alt="Virgin_Mobile_Logo"
+        />
+      </div>
+    </div>
+    <script>
+      const wrapper = document.querySelector(".carousel-wrapper");
+      const original = wrapper.querySelector(".carousel-slider");
+
+      // Clone the carousel 2 more times (for a total of 3)
+      for (let i = 0; i < 2; i++) {
+        const copy = original.cloneNode(true);
+        wrapper.appendChild(copy);
+      }
+    </script>
+  </section>
+  <section class="featured-collections" data-aos="fade-right" data-aos-delay="200">
+    <div class="container">
+      <div class="collections-header">
+        <span>Featured Collections</span>
+        <a href="#"
+          >View all
+          <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#" class="collections-item card-1">
+            <div class="collection-content">
+              <h3>EUROPE</h3>
+              <p>
+                Travel confidently<br />
+                across Europe.
+              </p>
+              <span class="collection-shop">
+                Shop
+                <i class="fas fa-arrow-right"></i>
+              </span>
+            </div>
+            <img
+              src="{% static 'store/svg/asia-sim.png' %}"
+              class="collection-product"
+              alt="Europe SIM"
+            />
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#" class="collections-item card-2">
+            <div class="collection-content">
+              <h3>ASIA</h3>
+
+              <p>
+                Stay connected<br />
+                across Asia.
+              </p>
+
+              <span class="collection-shop">
+                Shop
+                <i class="fas fa-arrow-right"></i>
+              </span>
+            </div>
+
+            <img
+              src="{% static 'store/svg/asia-sim.png' %}"
+              class="collection-product"
+              alt="Europe SIM"
+            />
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#" class="collections-item card-3">
+            <div class="collection-content">
+              <h3>UAE</h3>
+
+              <p>
+                Business and<br />
+                travel with trust.
+              </p>
+
+              <span class="collection-shop">
+                Shop
+                <i class="fas fa-arrow-right"></i>
+              </span>
+            </div>
+            <img
+              src="{% static 'store/svg/asia-sim.png' %}"
+              class="collection-product"
+              alt="Europe SIM"
+            />
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#" class="collections-item card-4">
+            <div class="collection-content">
+              <h3>NEW ZEALAND</h3>
+
+              <p>
+                Reliable connectivity<br />
+                wherever you go.
+              </p>
+
+              <span class="collection-shop">
+                Shop
+                <i class="fas fa-arrow-right"></i>
+              </span>
+            </div>
+            <img
+              src="{% static 'store/svg/asia-sim.png' %}"
+              class="collection-product"
+              alt="Europe SIM"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="esim-duration-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="container-fluid">
+      <div class="esim-duration-banner">
+        <div class="esim-duration-intro">
+          <span class="esim-duration-label"> eSIM PLANS </span>
+
+          <h2>
+            Choose Your<br class="desktop-break" />
+            eSIM Duration
+          </h2>
+
+          <p>
+            Flexible data plans. One eSIM.<br />
+            Designed for the way you travel.
+          </p>
+        </div>
+
+        <!-- PLANS -->
+        <div class="esim-duration-plans">
+          <!-- 1 MONTH -->
+          <a href="#" class="duration-card duration-1">
+            <div class="duration-card-top">
+              <span class="duration-brand"> Xeloos </span>
+
+              <span class="duration-type"> eSIM </span>
+            </div>
+
+            <h3>1 MONTH</h3>
+
+            <div class="duration-glow"></div>
+
+            <span class="duration-explore">
+              Explore
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <!-- 3 MONTHS -->
+          <a href="#" class="duration-card duration-3">
+            <div class="duration-card-top">
+              <span class="duration-brand"> Xeloos </span>
+
+              <span class="duration-type"> eSIM </span>
+            </div>
+
+            <h3>3 MONTHS</h3>
+
+            <div class="duration-glow"></div>
+
+            <span class="duration-explore">
+              Explore
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <!-- 6 MONTHS -->
+          <a href="#" class="duration-card duration-6">
+            <div class="duration-card-top">
+              <span class="duration-brand"> Xeloos </span>
+
+              <span class="duration-type"> eSIM </span>
+            </div>
+
+            <h3>6 MONTHS</h3>
+
+            <div class="duration-glow"></div>
+
+            <span class="duration-explore">
+              Explore
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <!-- 12 MONTHS -->
+          <a href="#" class="duration-card duration-12">
+            <div class="duration-card-top">
+              <span class="duration-brand"> Xeloos </span>
+
+              <span class="duration-type"> eSIM </span>
+            </div>
+
+            <h3>12 MONTHS</h3>
+
+            <div class="duration-glow"></div>
+
+            <span class="duration-explore">
+              Explore
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </a>
+
+          <!-- LIFETIME -->
+          <a href="#" class="duration-card duration-lifetime">
+            <div class="duration-card-top">
+              <span class="duration-brand"> Xeloos </span>
+
+              <span class="duration-type"> eSIM </span>
+            </div>
+
+            <h3>LIFETIME</h3>
+
+            <div class="duration-glow"></div>
+
+            <span class="duration-explore">
+              Explore
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular-sims-section" data-aos="fade-right" data-aos-delay="200">
+    <div class="container">
+      <!-- SECTION HEADER -->
+      <div class="popular-sims-header">
+        <span class="popular-sims-title"> POPULAR PHYSICAL SIMS </span>
+
+        <a href="{% url 'store-category' %}" class="popular-sims-view">
+          View all
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="popular-sims-carousel">
+        <button class="popular-sims-prev" type="button" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="swiper popularSimsSwiper">
+          <div class="swiper-wrapper">
+            <!-- FREEDOM -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/freedom-mobile.svg' %}"
+                  alt="Freedom SIM"
+                />
+              </a>
+            </div>
+
+            <!-- LEBARA -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/lebara.svg' %}"
+                  alt="Lebara SIM"
+                />
+              </a>
+            </div>
+
+            <!-- VERIZON -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/verizon-usa.svg' %}"
+                  alt="Verizon SIM"
+                />
+              </a>
+            </div>
+
+            <!-- MOVISTAR -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/movistar-spain.svg' %}"
+                  alt="Movistar SIM"
+                />
+              </a>
+            </div>
+
+            <!-- OPTUS -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/optus-au.svg' %}"
+                  alt="Optus SIM"
+                />
+              </a>
+            </div>
+
+            <!-- DU -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img src="{% static 'store/svg/du-dubai.svg' %}" alt="du SIM" />
+              </a>
+            </div>
+
+            <!-- T-MOBILE -->
+            <div class="swiper-slide">
+              <a class="physical-sim-card">
+                <img
+                  src="{% static 'store/svg/t-mobile.svg' %}"
+                  alt="T-Mobile SIM"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT ARROW -->
+        <button class="popular-sims-next" type="button" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- MOBILE PAGINATION -->
+        <div class="popular-sims-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-xeloos-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="container-fluid">
+      <div class="why-xeloos">
+        <!-- IMAGE -->
+        <div class="why-xeloos-image">
+          <img
+            src="{% static 'store/xeloos_assets/why-xeloos.jpeg' %}"
+            alt="Traveller using Xeloos connectivity" loading="lazy"
+          />
+        </div>
+
+        <!-- CONTENT -->
+        <div class="why-xeloos-content">
+          <span class="section-eyebrow"> WHY CHOOSE XELOOS? </span>
+
+          <h2>Why Africans Choose Xeloos</h2>
+
+          <div class="why-xeloos-list">
+            <!-- ITEM -->
+            <div class="why-item">
+              <span class="why-icon">
+                <i class="fas fa-check"></i>
+              </span>
+
+              <span> Premium International SIM Cards </span>
+            </div>
+
+            <!-- ITEM -->
+            <div class="why-item">
+              <span class="why-icon">
+                <i class="fas fa-check"></i>
+              </span>
+
+              <span> Pre-Activated Options </span>
+            </div>
+
+            <!-- ITEM -->
+            <div class="why-item">
+              <span class="why-icon">
+                <i class="fas fa-check"></i>
+              </span>
+
+              <span> Reliable 4G &amp; 5G Networks </span>
+            </div>
+
+            <!-- ITEM -->
+            <div class="why-item">
+              <span class="why-icon">
+                <i class="fas fa-check"></i>
+              </span>
+
+              <span> Affordable Global Credit </span>
+            </div>
+
+            <!-- ITEM -->
+            <div class="why-item">
+              <span class="why-icon">
+                <i class="fas fa-check"></i>
+              </span>
+
+              <span> Physical SIM &amp; eSIM </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="xeloos-more-section" data-aos="fade-right" data-aos-delay="200">
+    <div class="container-fluid">
+      <div class="more-than-sim">
+        <!-- PRODUCT IMAGE -->
+        <div class="more-sim-product">
+          <img
+            src="{% static 'store/xeloos_assets/deep-connect-set.png' %}"
+            alt="Copper Connect Mini" loading="lazy"
+          />
+        </div>
+
+        <!-- TEXT -->
+        <div class="more-sim-content">
+          <span class="more-sim-eyebrow"> XELOOS AND MORE..... </span>
+
+          <h2>More Than SIM Cards</h2>
+
+          <p>
+            Protect your connection anywhere with secure networking solutions,
+            global connectivity products and premium travel technology.
+          </p>
+
+          <a href="#" class="more-sim-button">
+            Explore Travel Tech
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="more-sim-features">
+          <div class="more-feature">
+            <span class="more-feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </span>
+
+            <span>
+              Secure<br />
+              Connections
+            </span>
+          </div>
+
+          <div class="more-feature">
+            <span class="more-feature-icon">
+              <i class="fas fa-globe"></i>
+            </span>
+
+            <span>
+              Global<br />
+              Coverage
+            </span>
+          </div>
+
+          <div class="more-feature">
+            <span class="more-feature-icon">
+              <i class="fas fa-suitcase"></i>
+            </span>
+
+            <span>
+              Compact<br />
+              &amp; Portable
+            </span>
+          </div>
+
+          <div class="more-feature">
+            <span class="more-feature-icon">
+              <i class="fas fa-balance-scale"></i>
+            </span>
+
+            <span>
+              For Business<br />
+              &amp; Travel
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalogue-section" data-aos="fade-up" data-aos-delay="200">
+    <div class="container">
+      <div class="catalogue-header">
+        <span class="catalogue-title"> OUR CATALOGUE </span>
+
+        <a href="{% url 'store-category' %}" class="catalogue-view-all">
+          View all countries
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="catalogue-grid">
+        <!-- EUROPE -->
+        <a href="{% url 'physical-sim-store' 'united-state' %}" class="catalogue-card catalogue-europe">
+          <div class="catalogue-info">
+            <h3>UNITED STATES</h3>
+
+            <p>From ₦20,000</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Europe SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- ASIA -->
+        <a href="#" class="catalogue-card catalogue-asia">
+          <div class="catalogue-info">
+            <h3>ASIA</h3>
+
+            <p>From $15</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Asia SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- UAE -->
+        <a href="#" class="catalogue-card catalogue-uae">
+          <div class="catalogue-info">
+            <h3>UAE</h3>
+
+            <p>From AED $10</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="UAE SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- NEW ZEALAND -->
+        <a href="#" class="catalogue-card catalogue-new-zealand">
+          <div class="catalogue-info">
+            <h3>NEW ZEALAND</h3>
+
+            <p>From NZ$20</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="New Zealand SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- UAE / AFRICA -->
+        <a href="#" class="catalogue-card catalogue-africa">
+          <div class="catalogue-info">
+            <h3>UAE</h3>
+
+            <p>From $15</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Africa SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- CANADA -->
+        <a href="#" class="catalogue-card catalogue-canada">
+          <div class="catalogue-info">
+            <h3>CANADA</h3>
+
+            <p>From $20</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Canada SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- UK -->
+        <a href="#" class="catalogue-card catalogue-uk">
+          <div class="catalogue-info">
+            <h3>UK</h3>
+
+            <p>From £15</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="UK SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- AUSTRALIA -->
+        <a href="#" class="catalogue-card catalogue-australia">
+          <div class="catalogue-info">
+            <h3>AUSTRALIA</h3>
+
+            <p>From $30</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Australia SIM"
+            class="catalogue-product"
+          />
+        </a>
+
+        <!-- MIDDLE EAST -->
+        <a href="#" class="catalogue-card catalogue-middle-east">
+          <div class="catalogue-info">
+            <h3>MIDDLE<br />EAST</h3>
+
+            <p>From $15</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Middle East SIM"
+            class="catalogue-product"
+          />
+        </a>
+        <a href="#" class="catalogue-card catalogue-middle-east">
+          <div class="catalogue-info">
+            <h3>MIDDLE<br />EAST</h3>
+
+            <p>From $15</p>
+
+            <span>
+              Shop
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <img
+            src="{% static 'store/svg/asia-sim.png' %}"
+            alt="Middle East SIM"
+            class="catalogue-product"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="connection-cta" data-aos="fade-up" data-aos-delay="300">
+    <div class="connection-cta-content">
+      <h2>Ready to Stay Connected Anywhere?</h2>
+
+      <p>Premium connectivity. Everywhere you go.</p>
+
+      <div class="connection-cta-buttons">
+        <a href="{% url 'store-category' %}?type=physical" class="cta-btn cta-btn-primary">
+          Shop Physical SIMs
+          <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <a href="{% url 'store-category' %}?type=esim" class="cta-btn cta-btn-outline">
+          Browse eSIMs
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="xeloos-art" data-aos="fade-right" data-aos-delay="200">
+  </section>
+
+  <section class="support-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="container">
+      <div class="support-header">
+        <div class="subtitle">NEED HELP?</div>
+        <div class="title">We're Here For You</div>
+      </div>
+      <div class="support-list">
+        <a href="#" class="support-item">
+          <div class="support-item-left">
+            <div class="icon-wrapper">
+              <i class="fa-regular fa-message"></i>
+            </div>
+            <div class="support-details">
+              <div class="item-title">Live Chat</div>
+              <div class="item-subtitle">Get instant help</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-angle-right arrow-icon"></i>
+        </a>
+        <a href="mailto:support@xeloos.com" class="support-item">
+          <div class="support-item-left">
+            <div class="icon-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+            <div class="support-details">
+              <div class="item-title">Email Support</div>
+              <div class="item-subtitle">support@xeloos.com</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-angle-right arrow-icon"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section" data-aos="fade-right" data-aos-delay="200">
+    <div class="newsletter-card">
+      <div class="newsletter-content">
+        <div class="newsletter-text">
+          <span class="newsletter-eyebrow"> STAY UPDATED </span>
+
+          <h2>Subscribe to Our Newsletter</h2>
+
+          <p>
+            Get the latest offers, travel tips<br
+              class="newsletter-mobile-break"
+            />
+            and new product updates.
+          </p>
+        </div>
+
+        <form class="newsletter-form" method="POST">
+          {% csrf_token %}
+
+          <div class="newsletter-input-wrap">
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+
+            <button type="submit" aria-label="Subscribe">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="container">
+      <div class="faq-header">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-items">
+        <div class="faq-wrapper">
+          <div class="faq-card">
+            <i class="fa-solid fa-circle-info faq-icon"></i>
+            <div class="faq-content">
+              <div class="faq-title">
+                Which Countries Are Covered by Our Prepaid SIM Cards?
+              </div>
+              <div class="faq-text">
+                Our Prepaid SIM cards offer extensive coverage, including
+                popular destinations in Europe, Asia, America, and Australia.
+                For a detailed list, please refer to our Global Coverage
+                section.
+              </div>
+            </div>
+          </div>
+          <!-- <div class="faq-card">
+            <i class="fa-solid fa-circle-info faq-icon"></i>
+            <div class="faq-content">
+              <div class="faq-title">
+                What Are the Benefits of Using a Prepaid SIM Card?
+              </div>
+              <div class="faq-text">
+                Prepaid SIM cards offer numerous benefits including
+                cost-effectiveness, easy access to local networks, high-speed
+                data, and the convenience of staying connected without the need
+                for WiFi. They also eliminate the risk of unexpected roaming
+                charges.
+              </div>
+            </div>
+          </div> -->
+          <div class="faq-card">
+            <i class="fa-solid fa-circle-info faq-icon"></i>
+            <div class="faq-content">
+              <div class="faq-title">
+                What Customer Support Options Are Available?
+              </div>
+              <div class="faq-text">
+                We offer 24/7 customer support via email, phone, and live chat.
+                We also have a comprehensive FAQ section on our website to help
+                you with any open questions.
+              </div>
+            </div>
+          </div>
+          <div class="faq-card">
+            <i class="fa-solid fa-circle-info faq-icon"></i>
+            <div class="faq-content">
+              <div class="faq-title">Can you deliver outside Nigeria?</div>
+              <div class="faq-text">
+                Yes we can deliver, we have numerous customers within and
+                outside Nigeria.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="faq-link">
+        <a href="{% url 'faqs' %}" class="faq-link-btn"
+          >More FAQs
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="blog-section" data-aos="fade-right" data-aos-delay="200">
+    <div class="featured-blog-container">
+      <div class="blog-header">
+        <div class="sub-title">Travel Smarter. Stay Connected. Go Further.</div>
+        <h2>Xeloos Blogspot</h2>
+      </div>
+      <div class="row g-4 p-3 blog-content">
+        {% for post in recent_posts %}
+        <div class="col-lg-4 col-md-6 col-sm-12" data-aos="fade-up" data-aos-delay="200">
+          <a
+            href="{% url 'blog_detail' post.slug %}"
+            class="card h-100 text-decoration-none"
+          >
+            <img
+              src="{{ post.image.url }}"
+              alt="{{ post.title }}"
+              class="card-img-top"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ post.title }}</h5>
+              <p class="post-date card-text">
+                {{ post.created_at|date:"M d, Y" }}
+              </p>
+              <p class="post-content">{{ post.content|truncatewords:10 }}</p>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="faq-link mt-5">
+        <a href="{% url 'blog' %}" class="faq-link-btn"
+          >See more
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="about-section" data-aos="fade-right" data-aos-delay="100">
+    <div class="container">
+      <div class="overview-wrapper">
+        <div class="xeloos-overview-content">
+          <div class="overview-img">
+            <img
+              src="{% static 'store/xeloos_assets/logo-black.svg' %}"
+              alt="xeloos-bg" loading="lazy"
+            />
+          </div>
+          <div class="xeloos-overview-text">
+            <p>
+              Xeloos is the leading global marketplace for international Prepaid
+              SIM Cards. We help international travelers by offering a solution
+              to avoid 100% of roaming charges through the use of local Prepaid
+              SIM Card packages. Our selection spans across continents,
+              offering. Xeloos is your #1 choice for International Prepaid SIM
+              Cards. Wondering about delivery times? we can deliver to your
+              doorstep in over 100 countries within just a few business days.
+              Place your order today with Xeloos and stay connected with your
+              loved ones back home!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

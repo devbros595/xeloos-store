@@ -1,0 +1,2278 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block title %} {% endblock %}
+    <link rel="stylesheet" href="{% static 'store/css/index.css'%}" />
+    <link rel="stylesheet" href="{% static 'store/css/store.css'%}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'store/favicon/apple-touch-icon.png' %}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'store/favicon/favicon-32x32.png' %}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'store/favicon/favicon-16x16.png' %}" />
+    <link rel="manifest" href="{% static 'store/favicon/site.webmanifest' %}" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Font Awesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <!-- Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap"
+          rel="stylesheet" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript"
+            src="https://platform-api.sharethis.com/js/sharethis.js#property=683f91c5bde97c0013e1dfba&product=inline-share-buttons&source=platform"
+            async="async"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.min.js"
+            integrity="sha384-VQqxDN0EQCkWoxt/0vsQvZswzTHUVOImccYmSyhJTp7kGtPed0Qcx8rK9h9YEgx+"
+            crossorigin="anonymous"></script>
+    <style>
+          :root {
+              --dark: #7a001f;
+              --primary: #e6003e;
+              --light: #dcdcdc;
+              --font-color: #515151;
+              --primary-font: "Sora";
+              --secondary-font: "Inter";
+          }
+
+
+          /* Xeloos Authentication Pages */
+
+          .auth-page {
+              min-height: calc(100vh - 132px);
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              padding: 70px 20px;
+              background: #fff;
+          }
+
+          .auth-card {
+              width: 100%;
+              max-width: 600px;
+              padding: 38px;
+              background: #fff;
+              border-radius: 22px;
+              box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+          }
+
+              .auth-card h1 {
+                  font-size: 46px;
+                  font-weight: 500;
+                  color: #252525;
+                  margin-bottom: 12px;
+              }
+
+          .auth-subtitle {
+              font-size: 19px;
+              color: #666;
+              margin-bottom: 45px;
+          }
+
+              .auth-subtitle a,
+              .auth-link {
+                  color: #7B1730;
+                  text-decoration: none;
+              }
+
+                  .auth-subtitle a:hover,
+                  .auth-link:hover {
+                      text-decoration: underline;
+                  }
+
+          .auth-form-group {
+              margin-bottom: 22px;
+          }
+
+              .auth-form-group label {
+                  display: block;
+                  margin-bottom: 8px;
+                  font-size: 15px;
+                  color: #333;
+              }
+
+          .auth-input {
+              width: 100%;
+              height: 55px;
+              padding: 12px 15px;
+              border: none;
+              border-bottom: 1px solid #222;
+              background: #eaf2ff;
+              font-size: 19px;
+              outline: none;
+              transition: border-color 0.3s;
+          }
+
+              .auth-input:focus {
+                  border-bottom: 2px solid #7B1730;
+              }
+
+          .auth-button {
+              width: 100%;
+              min-height: 65px;
+              margin-top: 30px;
+              border: none;
+              border-radius: 50px;
+              background: linear-gradient(100deg, #7B1730, #000);
+              color: #fff;
+              font-size: 19px;
+              font-weight: 500;
+              cursor: pointer;
+              transition: opacity 0.3s, transform 0.3s;
+          }
+
+              .auth-button:hover {
+                  opacity: 0.9;
+                  transform: translateY(-2px);
+              }
+
+          .auth-message {
+              padding: 14px 16px;
+              margin-bottom: 20px;
+              border-radius: 8px;
+              font-size: 15px;
+          }
+
+              .auth-message.error {
+                  background: #fce8e8;
+                  color: #a12626;
+              }
+
+              .auth-message.success {
+                  background: #e8f7ed;
+                  color: #216b38;
+              }
+
+              .auth-message.info {
+                  background: #eaf2ff;
+                  color: #244b78;
+              }
+
+          .auth-error {
+              color: #b02a37;
+              font-size: 14px;
+              margin-top: 7px;
+          }
+
+          .auth-footer {
+              margin-top: 25px;
+              text-align: center;
+              color: #666;
+          }
+
+              .auth-footer a {
+                  color: #7B1730;
+                  text-decoration: none;
+              }
+
+          .auth-help {
+              font-size: 14px;
+              color: #777;
+              margin-top: 8px;
+          }
+
+          @media (max-width: 576px) {
+              .auth-page {
+                  padding: 40px 15px;
+              }
+
+              .auth-card {
+                  padding: 28px 22px;
+                  border-radius: 16px;
+              }
+
+                  .auth-card h1 {
+                      font-size: 36px;
+                  }
+
+              .auth-subtitle {
+                  font-size: 16px;
+                  margin-bottom: 35px;
+              }
+
+              .auth-button {
+                  min-height: 58px;
+              }
+          }
+
+
+          .sim-store-navbar .container-fluid {
+              background: linear-gradient(80deg, #000000, #e6003e, #000000);
+              padding: 2rem 4rem 1rem;
+          }
+
+          .sim-store-header h2 {
+              color: white;
+          }
+
+          .mini-navbar span {
+              color: rgb(255, 255, 255);
+              font-size: 14px;
+          }
+
+          .mini-navbar .active {
+              color: #bcbcbc;
+          }
+
+          .mini-navbar a {
+              text-decoration: none;
+              color: white;
+          }
+
+          .mini-navbar i {
+              margin-top: 0.1rem;
+              color: #ffffff;
+          }
+
+          body {
+              font-family: var(--secondary-font);
+              position: relative;
+          }
+
+          h1,
+          h2,
+          h3,
+          h4,
+          h5,
+          h6 {
+              font-family: var(--primary-font);
+          }
+
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+
+          #preloader {
+              position: fixed;
+              width: 100%;
+              height: 100%;
+              background: rgba(255, 255, 255, 0.95);
+              top: 0;
+              left: 0;
+              z-index: 9999;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+          }
+
+          .loader-wrapper {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+          }
+
+          #preloader-logo {
+              animation: pulse 1.5s infinite ease-in-out;
+          }
+
+          @keyframes pulse {
+              0% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+
+              50% {
+                  transform: scale(1.1);
+                  opacity: 0.8;
+              }
+
+              100% {
+                  transform: scale(1);
+                  opacity: 1;
+              }
+          }
+
+          .header {
+              position: sticky;
+              top: 0;
+              left: 0;
+              width: 100%;
+              z-index: 999;
+              box-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.25);
+          }
+
+          .navbar {
+              width: 100%;
+          }
+
+          .navbar-container {
+              width: 100%;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 0 4rem;
+              position: relative;
+          }
+
+          .navbar-logo img {
+              height: 60px;
+              width: 60px;
+          }
+
+          .navbar-links {
+          }
+
+              .navbar-links ul {
+                  display: flex;
+                  align-items: center;
+                  gap: 3rem;
+                  margin: 0;
+                  padding: 0;
+              }
+
+          .mega-menu {
+              opacity: 0;
+              visibility: hidden;
+              border: 1px solid var(--light);
+              z-index: 1000;
+              padding: 1.5rem;
+              position: absolute;
+              border-radius: 40px;
+              background: #fff;
+              left: 50%;
+              transform: translateX(-50%);
+              top: 120%;
+              transition: all 0.3s ease;
+          }
+
+              .mega-menu::before {
+                  content: "";
+                  position: absolute;
+                  top: -7%;
+                  left: 0;
+                  width: 100%;
+                  height: 50px;
+                  background: transparent;
+              }
+
+          .mega-grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              grid-gap: 1.5rem;
+          }
+
+          .mega-card {
+              display: flex;
+              border-radius: 18px;
+              text-decoration: none;
+              transition: 0.25s;
+              color: var(--dark);
+              width: 21.12rem;
+              display: flex;
+              padding: 1rem;
+              align-items: flex-start;
+              gap: 1rem;
+          }
+
+              .mega-card:hover {
+                  background: #f8f8fb;
+                  transform: translateY(-3px);
+              }
+
+          .icon {
+              width: 52px;
+              height: 52px;
+              border-radius: 14px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              color: #fff;
+              flex-shrink: 0;
+          }
+
+              .icon.purple {
+                  background: #8d3dff;
+              }
+
+              .icon.primary {
+                  background: var(--primary);
+              }
+
+              .icon.black {
+                  background: #101820;
+              }
+
+              .icon.blue {
+                  background: #2d6cdf;
+              }
+
+              .icon.orange {
+                  background: #ff8b5c;
+              }
+
+              .icon.green {
+                  background: #28a745;
+              }
+
+              .icon.red {
+                  background: #ff4d4f;
+              }
+
+          .desktop-shop:hover .mega-menu {
+              opacity: 1;
+              visibility: visible;
+              transform: translateX(-50%) translateY(0);
+          }
+
+          .mega-card p {
+              color: var(--font-color);
+              font-size: 14px;
+              font-weight: 400;
+              margin: 0;
+          }
+
+          .mega-card .mega-card-heading {
+              font-family: var(--primary-font);
+              color: var(--dark);
+              font-size: 16px;
+              font-weight: 400;
+              margin-bottom: 0.2rem;
+          }
+
+          .mobile-shop {
+              display: none;
+              width: 100%;
+          }
+
+              .mobile-shop .nav-link {
+                  font-family: var(--primary-font);
+                  text-decoration: none;
+                  color: var(--dark);
+                  font-size: 18px;
+                  font-weight: 500;
+                  padding: 1rem;
+              }
+
+              .mobile-shop .accordion {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 1rem;
+              }
+
+          .custom-accordion {
+              border: none;
+              overflow: hidden;
+              transition: all 0.3s ease-in-out;
+              cursor: pointer;
+              width: 100%;
+              background: #efeeee;
+          }
+
+              .custom-accordion .accordion-button {
+                  font-family: var(--primary-font);
+                  border: none;
+                  font-size: 18px;
+                  font-weight: 400;
+                  color: var(--light);
+                  cursor: pointer;
+                  box-shadow: 0 2px 8px rgba(122, 0, 30, 0.382);
+                  background: var(--dark);
+                  transition: all 0.3s ease-in-out;
+              }
+
+                  .custom-accordion .accordion-button:focus {
+                      background: var(--dark);
+                      font-weight: 500;
+                  }
+
+                  .custom-accordion .accordion-button::after {
+                      display: none;
+                  }
+
+              .custom-accordion .accordion-body {
+                  max-height: 32.5rem;
+                  transition: all 0.5s cubic-bezier(0, 0, 1, 0);
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 1rem;
+                  overflow-y: auto;
+              }
+
+          .menu-item {
+              text-decoration: none;
+              transition: all 0.3s ease-in-out;
+              width: 18.5625rem;
+              height: 6.25rem;
+              display: flex;
+              padding: 1rem 0;
+              align-items: flex-start;
+              gap: 1rem;
+          }
+
+              .menu-item p {
+                  color: var(--font-color);
+                  font-size: 14px;
+                  font-weight: 400;
+                  margin: 0;
+              }
+
+              .menu-item .mega-card-heading {
+                  font-family: var(--primary-font);
+                  color: var(--dark);
+                  font-size: 16px;
+                  font-weight: 500;
+                  margin-bottom: 0.5rem;
+              }
+
+              .menu-item:hover {
+                  background: #f4f4f4;
+              }
+
+          .menu-icon {
+              width: 45px;
+              height: 45px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 12px;
+              color: white;
+              flex-shrink: 0;
+          }
+
+          .desktop-shop .nav-link {
+              font-family: var(--primary-font);
+              text-decoration: none;
+              color: var(--dark);
+              font-size: 16px;
+              font-weight: 400;
+              transition: all 0.3s ease-in-out;
+          }
+
+          .no-ddwn .nav-link {
+              text-decoration: none;
+              color: var(--dark);
+              font-size: 16px;
+              font-weight: 400;
+              transition: all 0.3s ease-in-out;
+          }
+
+              .no-ddwn .nav-link:hover {
+                  color: var(--light);
+              }
+
+          .nav-caret {
+              transition: transform 0.3s ease;
+          }
+
+          .desktop-shop:hover .nav-caret {
+              transform: rotate(180deg);
+          }
+
+          .navbar-links li {
+              list-style: none;
+          }
+
+          /* .navbar-links li {
+          list-style: none;
+        }
+
+        .navbar-links li a {
+          text-decoration: none;
+          color: black;
+          font-size: 16px;
+          font-weight: 300;
+          transition: all 0.3s ease-in-out;
+        }
+
+        .navbar-links li a:hover {
+          color: #a928ff;
+        } */
+
+          .navbar-icons {
+              display: flex;
+              align-items: center;
+              gap: 4rem;
+              font-size: 18px;
+              color: #333;
+              padding-right: 20px;
+          }
+
+              .navbar-icons .user-profile i {
+                  transition: all 0.2s ease-in-out;
+              }
+
+                  .navbar-icons .user-profile i:hover {
+                      color: var(--primary);
+                      cursor: pointer;
+                      transform: scale(1.1);
+                  }
+
+          .navbar-toggle {
+              display: none;
+              flex-direction: column;
+              justify-content: center;
+              gap: 5px;
+              cursor: pointer;
+              background: rgba(220, 220, 220, 0.3);
+              padding: 0.6rem;
+              border-radius: 0.3rem;
+          }
+
+              .navbar-toggle span {
+                  width: 22px;
+                  height: 2px;
+                  background: #7a001f;
+                  border-radius: 2px;
+                  transition: all 0.3s ease;
+              }
+
+                  .navbar-toggle span:nth-child(2) {
+                      width: 16px;
+                  }
+
+              /* Active state */
+              .navbar-toggle.active span:nth-child(1) {
+                  transform: translateY(7px) rotate(45deg);
+              }
+
+              .navbar-toggle.active span:nth-child(2) {
+                  opacity: 0;
+                  width: 0;
+              }
+
+              .navbar-toggle.active span:nth-child(3) {
+                  transform: translateY(-7px) rotate(-45deg);
+              }
+
+          .user-profile {
+              display: block;
+          }
+
+          .mobile-profile {
+              display: none;
+          }
+
+          .cart {
+              position: relative;
+              cursor: pointer;
+              transition: all 0.5s ease;
+          }
+
+              .cart:hover {
+                  transform: scale(1.1);
+              }
+
+          .step-circle {
+              width: 25px;
+              height: 25px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: #ffffff;
+              border: 1.5px solid var(--dark);
+              position: absolute;
+              top: 0;
+              right: 0;
+              transform: translate(60%, -50%);
+          }
+
+          #cart-count {
+              color: var(--dark);
+              font-size: 12px;
+              font-weight: 600;
+          }
+
+          .user-profile .dropdown-item {
+              font-size: 14px;
+          }
+
+          .mobile-profile .dropdown-item {
+              font-size: 14px;
+          }
+
+          /* Mobile styles */
+          @media (max-width: 768px) {
+              .sim-store-navbar .container-fluid {
+                  padding: 3rem 0rem 2rem 2rem;
+                  position: relative;
+              }
+
+              .mini-navbar {
+                  position: absolute;
+                  bottom: 0rem;
+                  transform: translateY(100%);
+                  padding-top: 1rem;
+              }
+
+                  .mini-navbar span,
+                  a {
+                      color: var(--dark);
+                      font-size: 14px;
+                      font-weight: 400;
+                  }
+
+                  .mini-navbar i {
+                      color: var(--dark);
+                  }
+
+                  .mini-navbar .active {
+                      color: var(--font-color);
+                  }
+
+              .sim-store-header {
+                  padding-right: 1rem;
+              }
+
+              .navbar {
+                  padding-right: 0;
+              }
+
+              .navbar-container {
+                  justify-content: space-between;
+                  padding: 0 1.5rem;
+              }
+
+              .navbar-logo {
+                  margin-left: 0;
+              }
+
+              .navbar-icons {
+                  position: fixed;
+                  bottom: 30px;
+                  right: 10px;
+                  background: #ffffff;
+                  padding: 10px 15px;
+                  border-radius: 12px;
+                  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.6);
+                  z-index: 999;
+                  display: flex;
+                  align-items: center;
+              }
+
+                  .navbar-icons i {
+                      transform: scale(1.1);
+                  }
+
+              .navbar-toggle {
+                  display: flex;
+              }
+
+              .navbar-links {
+                  overflow-y: auto;
+                  overflow-x: hidden;
+                  position: fixed;
+                  top: 4.7rem;
+                  left: -100%;
+                  height: calc(100vh - 4.7rem);
+                  width: 100%;
+                  background: #fff;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  justify-content: flex-start;
+                  padding-top: 1.5rem;
+                  gap: 20px;
+                  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+                  transition: left 0.3s ease-in-out;
+                  z-index: 999;
+              }
+
+                  .navbar-links.active {
+                      left: 0;
+                  }
+
+                  .navbar-links ul {
+                      flex-direction: column;
+                      width: 100%;
+                      gap: 0;
+                      padding: 1rem;
+                  }
+
+              .desktop-shop {
+                  display: none;
+              }
+
+              .mobile-shop {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 1rem;
+              }
+
+              .custom-accordion .accordion-button::after {
+                  display: block;
+              }
+
+              /* .navbar-links ul li {
+            margin: 10px 0;
+          } */
+
+              .navbar-close {
+                  display: block;
+              }
+
+              .mobile-profile {
+                  display: block;
+              }
+
+              .user-profile {
+                  display: none;
+              }
+
+              #cartIcon {
+                  color: #800bce;
+                  transform: scale(1.1);
+              }
+          }
+    </style>
+</head>
+
+<body>
+    <div id="preloader" style="display: none">
+        <div class="loader-wrapper text-center">
+            <img id="preloader-logo" src="{% static 'store/xeloos_assets/sub-mark-logo.svg' %}" alt="Logo"
+                 style="width: 80px; margin-bottom: 1rem" />
+            <div class="spinner-border" role="status" style="font-size: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar bg-white">
+            <div class="navbar-container">
+                <div class="navbar-logo">
+                    <a href="/">
+                        <img src="{% static 'store/xeloos_assets/primary-logo.svg' %}" alt="xeloos-logo" />
+                    </a>
+                </div>
+                <div class="d-block d-lg-none d-flex align-items-center gap-5">
+                    <div class="mobile-profile">
+                        {% if request.user.is_authenticated %}
+                        <div class="dropdown">
+                            <a class="d-flex align-items-center justify-content-center gap-2 text-white text-decoration-none" href="#"
+                               id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                               style="width: 40px; height: 40px">
+                                <i class="fa-solid fa-circle-user fa-lg" style="color: #7a001f"></i>
+                                <span style="
+                      font-size: 15px;
+                      font-weight: 500;
+                      font-style: italic;
+                      color: #000000;
+                    ">
+                                    {{ user.username }}
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'user_profile' %}">My profile</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'user-order-history' %}">View order history</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'change_password' %}">Change password</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="{% url 'sign_out' %}">Sign out</a>
+                                </li>
+                            </ul>
+                        </div>
+                        {% else %}
+                        <a href="{% url 'sign_in' %}" class="text-decoration-none">
+                            <i class="fa-solid fa-right-to-bracket fa-lg" style="color: #7a001f"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <!-- Hamburger button -->
+                    <div class="navbar-toggle" id="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <!-- Slide-in menu -->
+                <div class="navbar-links" id="nav-links">
+                    <ul>
+                        <li class="nav-item desktop-shop">
+                            <a href="#" class="nav-link">
+                                Shop Now
+                                <i class="fas fa-chevron-down ms-1 small nav-caret"></i>
+                            </a>
+
+                            <div class="mega-menu">
+                                <div class="mega-grid">
+                                    <a href="{% url 'store-category' %}?type=sim-card" class="mega-card">
+                                        <div class="icon purple">
+                                            <i class="fa-solid fa-sim-card fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Physical SIM Cards</p>
+                                            <p>90+ countries SIM cards for seamless coverage.</p>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'store-category' %}?type=esim" class="mega-card">
+                                        <div class="icon primary">
+                                            <i class="fa-solid fa-microchip fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">eSIM Store</p>
+                                            <p>Instant activation for over 200 destinations.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#" class="mega-card">
+                                        <div class="icon green">
+                                            <i class="fa-solid fa-gas-pump fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">SIM Refills</p>
+                                            <p>Recharge your existing SIM in just a few clicks.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="#" class="mega-card">
+                                        <div class="icon blue">
+                                            <i class="fa-solid fa-gift fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Buy Gift Cards</p>
+                                            <p>Buy digital gift cards from top global brands.</p>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'category-store' slug=store_settings.internet_tools_category.slug%}"
+                                       class="mega-card">
+                                        <div class="icon orange">
+                                            <i class="fas fa-wifi fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Internet Devices</p>
+                                            <p>
+                                                Stay connected with portable internet solutions on the
+                                                go.
+                                            </p>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'category-store' slug=store_settings.privacy_tools_category.slug%}" class="mega-card">
+                                        <div class="icon black">
+                                            <i class="fas fa-user-secret fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Privacy Devices</p>
+                                            <p>
+                                                Encrypt your data, and safeguard your online activity.
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item desktop-shop">
+                            <a href="#" class="nav-link">
+                                Company
+                                <i class="fas fa-chevron-down ms-1 small nav-caret"></i>
+                            </a>
+
+                            <div class="mega-menu">
+                                <div class="mega-grid">
+                                    <!-- <a href="{% url 'services' %}" class="mega-card">
+                                      <div class="icon purple">
+                                        <i class="fas fa-building fa-xl"></i>
+                                      </div>
+
+                                      <div>
+                                        <p class="mega-card-heading">Xeloos Services</p>
+                                        <p>View our range of services.</p>
+                                      </div>
+                                    </a> -->
+                                    <a href="{% url 'about-us' %}" class="mega-card">
+                                        <div class="icon primary">
+                                            <i class="fas fa-building fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">About Us</p>
+                                            <p>Learn more about Xeloos.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="{% url 'consultation' %}" class="mega-card">
+                                        <div class="icon green">
+                                            <i class="fas fa-headset fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Contact</p>
+                                            <p>We're here to help.</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="{% url 'blog' %}" class="mega-card">
+                                        <div class="icon orange">
+                                            <i class="fas fa-newspaper fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">Blog</p>
+                                            <p>News, tips and travel updates.</p>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'faqs' %}" class="mega-card">
+                                        <div class="icon blue">
+                                            <i class="fas fa-circle-question fa-xl"></i>
+                                        </div>
+
+                                        <div>
+                                            <p class="mega-card-heading">FAQs</p>
+                                            <p>Answers to common questions.</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item desktop-shop no-ddwn">
+                            <a href="{% url 'install-esim' %}" class="nav-link"> Install eSIMs </a>
+                        </li>
+
+                        <li class="mobile-shop">
+                            <div class="accordion" id="mobileMenuAccordion">
+                                <!-- ================= PRODUCT ================= -->
+                                <div class="accordion-item custom-accordion">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#productCollapse" aria-expanded="false" aria-controls="productCollapse">
+                                        Shop Now
+                                    </button>
+
+                                    <div id="productCollapse" class="accordion-collapse collapse pb-4" aria-labelledby="productHeading"
+                                         data-bs-parent="#mobileMenuAccordion">
+                                        <div class="accordion-body p-0">
+                                            <a href="{% url 'store-category' %}?type=sim-card" class="menu-item">
+                                                <div class="icon purple">
+                                                    <i class="fa-solid fa-sim-card fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Physical SIM Cards</p>
+                                                    <p>
+                                                        90+ countries SIM cards for seamless coverage.
+                                                    </p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'store-category' %}?type=esim" class="menu-item">
+                                                <div class="icon primary">
+                                                    <i class="fa-solid fa-microchip fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">eSIM Store</p>
+                                                    <p>Instant activation for over 200 destinations.</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="#" class="menu-item">
+                                                <div class="icon green">
+                                                    <i class="fa-solid fa-gas-pump fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">SIM Refills</p>
+                                                    <p>
+                                                        Recharge your existing SIM in just a few clicks.
+                                                    </p>
+                                                </div>
+                                            </a>
+
+                                            <a href="#" class="menu-item">
+                                                <div class="icon blue">
+                                                    <i class="fa-solid fa-gift fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Buy Gift Cards</p>
+                                                    <p>
+                                                        Buy digital gift cards from top global brands.
+                                                    </p>
+                                                </div>
+                                            </a>
+                                            <a href="{% url 'category-store' slug=store_settings.internet_tools_category.slug%}"
+                                               class="mega-card">
+                                                <div class="icon orange">
+                                                    <i class="fas fa-wifi fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Internet</p>
+                                                    <p>
+                                                        Stay connected with portable internet solutions on
+                                                        the go.
+                                                    </p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'category-store' slug=store_settings.internet_tools_category.slug%}"
+                                               class="menu-item">
+                                                <div class="icon black">
+                                                    <i class="fas fa-user-secret fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Privacy</p>
+                                                    <p>
+                                                        Encrypt your data and safeguard your online
+                                                        activity.
+                                                    </p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ================= COMPANY ================= -->
+                                <div class="accordion-item custom-accordion">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#companyCollapse" aria-expanded="false" aria-controls="companyCollapse">
+                                        Company
+                                    </button>
+
+                                    <div id="companyCollapse" class="accordion-collapse collapse pb-4" aria-labelledby="companyHeading"
+                                         data-bs-parent="#mobileMenuAccordion">
+                                        <div class="accordion-body p-0">
+                                            <!-- <a href="{% url 'services' %}" class="menu-item">
+                                              <div class="icon purple">
+                                                <i class="fas fa-building fa-xl"></i>
+                                              </div>
+
+                                              <div>
+                                                <p class="mega-card-heading">Xeloos Services</p>
+                                                <p>View our range of services.</p>
+                                              </div>
+                                            </a> -->
+                                            <a href="{% url 'about-us' %}" class="menu-item">
+                                                <div class="icon primary">
+                                                    <i class="fas fa-building fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">About Us</p>
+                                                    <p>Learn more about Xeloos.</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'consultation' %}" class="menu-item">
+                                                <div class="icon green">
+                                                    <i class="fas fa-headset fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Contact</p>
+                                                    <p>We're here to help.</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'blog' %}" class="menu-item">
+                                                <div class="icon orange">
+                                                    <i class="fas fa-newspaper fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">Blog</p>
+                                                    <p>News, tips and travel updates.</p>
+                                                </div>
+                                            </a>
+
+                                            <a href="{% url 'faqs' %}" class="menu-item">
+                                                <div class="icon blue">
+                                                    <i class="fas fa-circle-question fa-xl"></i>
+                                                </div>
+
+                                                <div>
+                                                    <p class="mega-card-heading">FAQs</p>
+                                                    <p>Answers to common questions.</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{% url 'install-esim' %}" class="nav-link"> Install eSIMs </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="navbar-icons">
+                    <div class="user-profile">
+                        {% if request.user.is_authenticated %}
+                        <div class="dropdown">
+                            <a class="d-flex align-items-center justify-content-center gap-2 text-white text-decoration-none" href="#"
+                               id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                               style="width: 40px; height: 40px">
+                                <i class="fa-solid fa-circle-user fa-lg" style="color: #7a001f"></i>
+                                <span style="font-size: 15px; color: #000000">
+                                    {{ user.username }}
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'user_profile' %}">My profile</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'user-order-history' %}">
+                                        View order history
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'change_password' %}">Change password</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="{% url 'sign_out' %}">Sign out</a>
+                                </li>
+                            </ul>
+                        </div>
+                        {% else %}
+                        <a href="{% url 'sign_in' %}" class="text-decoration-none">
+                            <i class="fa-solid fa-right-to-bracket fa-lg" style="color: var(--dark)"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div id="cartIcon" class="cart">
+                        <i class="fa-solid fa-cart-shopping fa-lg" style="color: var(--dark)"></i>
+                        <div class="step-circle">
+                            <div id="cart-count">{{ cart|length }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Overlay and Cart Modal -->
+    <style>
+        .overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(202deg, rgba(0, 0, 0, 0.9), rgba(122, 0, 30, 0.9), rgba(0, 0, 0, 0.9));
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            padding: 5rem 2rem 2rem;
+        }
+
+            .overlay.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+
+        .cart-modal {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            max-height: calc(100vh - 7rem);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            z-index: 1001;
+            box-shadow: 2px 2px 6px #ffffff;
+            transform: translateY(-30px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            overflow-y: auto;
+        }
+
+
+        .overlay.active .cart-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* Cart items area */
+
+        .cart-wrapper {
+            display: block;
+        }
+
+
+        /* Cart header and close button */
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .checkout-btn {
+            position: relative;
+            padding: 0.9rem 2.5rem;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            line-height: 1;
+            white-space: nowrap;
+            transition: all 0.5s ease;
+            z-index: 3;
+            background: linear-gradient(to right, #7a001f, #000000);
+            border: 1px solid transparent;
+            color: white;
+        }
+
+            .checkout-btn:hover {
+                background: transparent;
+                border: 1px solid #7a001f;
+                color: #7a001f;
+            }
+
+        #closeCart {
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .overlay {
+                justify-content: center;
+                align-items: flex-start;
+                padding: 4.5rem 1rem 1rem;
+            }
+
+            .cart-modal {
+                width: 100%;
+                max-width: none;
+                max-height: calc(100vh - 5.5rem);
+                overflow-y: auto;
+            }
+        }
+    </style>
+
+    <div id="cartOverlay" class="overlay">
+        <div class="cart-modal">
+            <div class="cart-header d-flex align-items-center mb-5">
+                <h5>Cart summary</h5>
+                <i id="closeCart" class="fa-regular fa-circle-xmark fa-lg" style="color: #000000"></i>
+            </div>
+            {% include 'cart_summary.html' %}
+        </div>
+    </div>
+    <section class="message-section">
+        <style>
+            .message-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                position: fixed;
+                left: 10rem;
+                top: 15rem;
+                transform: translate(-50%, 50%);
+            }
+
+            .message-content {
+                padding: 10px;
+                background: #f8f9fa;
+                padding: 10px;
+                border-radius: 8px;
+                font-weight: 500;
+                font-size: 14px;
+            }
+
+            @media (max-width: 768px) {
+                .message-container {
+                    position: relative;
+                    z-index: 100;
+                    left: 17rem;
+                    top: 10rem;
+                    transform: translate(-50%, 50%);
+                }
+            }
+        </style>
+
+        {% if messages %}
+        <div class="message-container">
+            {% for message in messages %}
+            <div class="message-content {% if 'error' in message.tags %}text-danger{% else %}text-success{% endif %}">
+                <i class="fas {% if 'error' in message.tags %}fa-exclamation-circle text-danger{% else %}fa-check-circle text-success{% endif %} me-2"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Xeloos Cart Notification -->
+    <div class="toast-container position-fixed top-5 end-0 p-3" style="z-index: 1090;">
+        <div id="cart-toast" class="toast border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="toast-header text-white" style="background-color: #7B1730;">
+                <i class="fa-solid fa-circle-check me-2"></i>
+                <small>Just now</small>
+                <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="toast-body bg-white">
+                <span id="cart-toast-message">
+                    Item added to cart successfully.
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {% block content %} {% endblock %}
+
+    <footer class="xeloos-footer">
+        <style>
+                        .xeloos-footer {
+                            width: 100%;
+                            background: #050505;
+                            color: #fff;
+                            overflow: hidden;
+                        }
+
+                        .footer-main {
+                            width: 100%;
+                            display: grid;
+                            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.25fr 1.5fr;
+                            gap: 24px;
+                            padding: 2rem 3rem 2rem;
+                        }
+
+                        .footer-brand {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                        }
+
+                        .footer-logo img {
+                            width: 150px;
+                            height: auto;
+                            display: block;
+                        }
+
+                        .footer-tagline {
+                            margin: 0.5rem 0 2rem;
+                            font-family: var(--primary-font);
+                            font-size: 12px;
+                            color: #fff;
+                        }
+
+                        .footer-socials {
+                            display: flex;
+                            align-items: center;
+                            gap: 1.5rem;
+                        }
+
+                            .footer-socials a {
+                                text-decoration: none;
+                            }
+
+                            .footer-socials i {
+                                font-size: 1.5rem;
+                                transition: transform 0.3s ease;
+                                color: #fff;
+                            }
+
+                                .footer-socials i:hover {
+                                    color: var(--dark);
+                                    transform: translateY(-2px);
+                                }
+
+                        .footer-column h4,
+                        .footer-newsletter h4 {
+                            margin: 0 0 1rem;
+                            font-family: var(--primary-font);
+                            font-size: 18px;
+                            font-weight: 500;
+                            letter-spacing: 0.4px;
+                            color: #fff;
+                        }
+
+                        .footer-links {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.5rem;
+                        }
+
+                            .footer-links a {
+                                font-family: var(--secondary-font);
+                                font-size: 14px;
+                                line-height: 1.2;
+                                color: #888;
+                                text-decoration: none;
+                                transition: 0.2s ease;
+                            }
+
+                                .footer-links a:hover {
+                                    color: #fff;
+                                }
+
+                        .footer-newsletter p {
+                            margin: 0 0 1rem;
+                            font-family: var(--secondary-font);
+                            font-size: 12px;
+                            color: #777;
+                        }
+
+                        .footer-bottom {
+                            text-align: center;
+                            color: var(--font-color);
+                            font-style: italic;
+                            font-size: 14px;
+                        }
+
+
+
+                        .footer-mobile,
+                        .footer-mobile-brand {
+                            display: none;
+                        }
+
+                        /* =========================================================
+               MOBILE FOOTER
+            ========================================================= */
+
+                        @media (max-width: 768px) {
+                            .xeloos-footer {
+                                background: #fff;
+                                color: #111;
+                                border-radius: 0;
+                                overflow: hidden;
+                            }
+
+                            /* =====================================================
+                   HIDE DESKTOP
+                ===================================================== */
+
+                            .footer-main {
+                                display: none;
+                            }
+
+                            /* =====================================================
+                   MOBILE BRAND
+                ===================================================== */
+
+                            .footer-mobile-brand {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;
+                                padding: 16px 12px 12px;
+                            }
+
+                                .footer-mobile-brand .footer-logo img {
+                                    width: 100px;
+                                }
+
+                                .footer-mobile-brand p {
+                                    margin: 0.5rem 0 1rem;
+                                    font-family: var(--primary-font);
+                                    font-weight: 500;
+                                    font-size: 10px;
+                                    color: #111;
+                                }
+
+                                .footer-mobile-brand .footer-socials {
+                                    gap: 2rem;
+                                }
+
+                                    .footer-mobile-brand .footer-socials a {
+                                        text-decoration: none;
+                                    }
+
+                                    .footer-mobile-brand .footer-socials i {
+                                        color: var(--dark);
+                                        font-size: 22px;
+                                    }
+
+
+
+                            .footer-mobile {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 1rem;
+                                padding: 0 1rem;
+                            }
+
+                            .mobile-footer-group {
+                                width: 100%;
+                                border-bottom: 1px solid #ddd;
+                            }
+
+                            .mobile-footer-toggle {
+                                width: 100%;
+                                height: 39px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                padding: 0;
+                                border: none;
+                                background: transparent;
+                                color: #111;
+                                cursor: pointer;
+                            }
+
+                                .mobile-footer-toggle span {
+                                    font-family: var(--primary-font);
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    letter-spacing: 0.2px;
+                                }
+
+                                .mobile-footer-toggle i {
+                                    font-size: 12px;
+                                    transition: transform 0.3s ease;
+                                }
+
+
+                            .mobile-footer-group.open .mobile-footer-toggle i {
+                                transform: rotate(180deg);
+                            }
+
+                            .mobile-footer-links {
+                                display: none;
+                                padding: 0 0 2rem;
+                            }
+
+                            .mobile-footer-group.open .mobile-footer-links {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 8px;
+                            }
+
+                            .mobile-footer-links a {
+                                font-family: "Inter", sans-serif;
+                                font-size: 16px;
+                                font-weight: 500;
+                                color: #666;
+                                text-decoration: none;
+                            }
+
+                            .mobile-footer-links p {
+                                margin: 0 0 8px;
+                                font-family: "Inter", sans-serif;
+                                font-size: 8px;
+                                color: #777;
+                            }
+
+                            .footer-bottom {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                min-height: 66px;
+                                background: #f7f7f7;
+                                text-align: center;
+                            }
+
+                                .footer-bottom p {
+                                    margin: 0;
+                                    font-family: var(--secondary-font);
+                                    font-size: 12px;
+                                    color: #555;
+                                }
+                        }
+        </style>
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="/" class="footer-logo">
+                    <img src="{% static 'store/xeloos_assets/primary-logo.svg' %}" alt="Xeloos" loading="lazy" />
+                </a>
+
+                <p class="footer-tagline">Break Digital Barriers</p>
+
+            </div>
+
+            <div class="footer-column">
+                <h4>SHOP</h4>
+                <div class="footer-links">
+                    <a href="{% url 'store-category' %}?type=physical">Physical SIMs</a>
+                    <a href="{% url 'store-category' %}?type=esim">eSIMs</a>
+                    <a href="{% url 'category-store' slug=store_settings.internet_tools_category.slug%}">Internet Devices</a>
+                    <a href="{% url 'category-store' slug=store_settings.privacy_tools_category.slug%}">Privacy Devices</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>COMPANY</h4>
+
+                <div class="footer-links">
+                    <!-- <a href="{% url 'services' %}">Our Services</a> -->
+                    <a href="{% url 'about-us' %}">About Us</a>
+                    <a href="{% url 'blog' %}">Blog</a>
+                </div>
+            </div>
+
+
+
+            <div class="footer-column">
+                <h4>SUPPORT</h4>
+
+                <div class="footer-links">
+                    <a href="{% url 'consultation' %}">Help Center</a>
+                    <a href="{% url 'faqs' %}">FAQ</a>
+                </div>
+            </div>
+
+
+
+            <div class="footer-column">
+                <h4>LEGAL</h4>
+
+                <div class="footer-links">
+                    <a href="#">Terms &amp; Conditions</a>
+                    <!-- <a href="#">Warranty</a> -->
+                    <a href="#">Privacy Policy</a>
+                    <!-- <a href="#">Cookie Policy</a> -->
+                </div>
+            </div>
+
+            <!-- =========================================
+                   STAY CONNECTED
+              ========================================== -->
+
+            <div class="footer-newsletter">
+                <h4>STAY CONNECTED</h4>
+
+                <p>Get the latest updates and offers.</p>
+
+                <div class="footer-socials">
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="Email">
+                        <i class="far fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-mobile">
+            <!-- SHOP -->
+            <div class="mobile-footer-group">
+                <button class="mobile-footer-toggle" type="button" aria-expanded="false">
+                    <span>SHOP</span>
+
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="mobile-footer-links">
+                    <a href="{% url 'store-category' %}?type=physical">Physical SIMs</a>
+                    <a href="{% url 'store-category' %}?type=esim">eSIMs</a>
+                    <a href="{% url 'category-store' slug=store_settings.internet_tools_category.slug%}">Internet Devices</a>
+                    <a href="{% url 'category-store' slug=store_settings.privacy_tools_category.slug%}">Privacy Devices</a>
+                </div>
+            </div>
+
+            <!-- COMPANY -->
+            <div class="mobile-footer-group">
+                <button class="mobile-footer-toggle" type="button" aria-expanded="false">
+                    <span>COMPANY</span>
+
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="mobile-footer-links">
+                    <!-- <a href="{% url 'services' %}">Our Services</a> -->
+                    <a href="{% url 'about-us' %}">About Us</a>
+                    <!-- <a href="#">Our Story</a> -->
+                    <!-- <a href="#">Partnerships</a> -->
+                    <a href="{% url 'blog' %}">Blog</a>
+                </div>
+            </div>
+
+            <!-- SUPPORT -->
+            <div class="mobile-footer-group">
+                <button class="mobile-footer-toggle" type="button" aria-expanded="false">
+                    <span>SUPPORT</span>
+
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="mobile-footer-links">
+                    <a href="{% url 'consultation' %}">Help Center</a>
+                    <!-- <a href="#">Shipping</a> -->
+                    <!-- <a href="#">Returns</a> -->
+                    <a href="{% url 'faqs' %}">FAQ</a>
+                </div>
+            </div>
+
+            <!-- LEGAL -->
+            <div class="mobile-footer-group">
+                <button class="mobile-footer-toggle" type="button" aria-expanded="false">
+                    <span>LEGAL</span>
+
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <div class="mobile-footer-links">
+                    <a href="#">Terms &amp; Conditions</a>
+                    <!-- <a href="#">Warranty</a> -->
+                    <a href="#">Privacy Policy</a>
+                    <!-- <a href="#">Cookie Policy</a> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-mobile-brand">
+            <a href="/" class="footer-logo">
+                <img src="{% static 'store/xeloos_assets/primary-logo.svg' %}" alt="Xeloos" loading="lazy" />
+            </a>
+
+            <p>Break Digital Barriers</p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+                <a href="#" aria-label="Email">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Xeloos. All rights reserved.</p>
+        </div>
+        </div>
+    </footer>
+
+    <script>
+
+    function scrollContent(amount) {
+      const scrollContainer = document.getElementById("scrollable-content");
+      scrollContainer.scrollBy({ left: amount, behavior: "smooth" });
+    }
+
+    const menuToggle = document.getElementById("mobile-menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      menuToggle.classList.toggle("active");
+      navLinks.classList.toggle("active");
+
+      if (navLinks.classList.contains("active")) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
+    });
+
+    document
+      .querySelectorAll(
+        "#nav-links .menu-item, #nav-links > ul > li > a:not([data-bs-toggle])",
+      )
+      .forEach((link) => {
+        link.addEventListener("click", () => {
+          menuToggle.classList.remove("active");
+
+          navLinks.classList.remove("active");
+        });
+      });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const cartOverlay = document.getElementById("cartOverlay");
+      const closeBtn = document.getElementById("closeCart");
+      const cartIcon = document.getElementById("cartIcon");
+
+      cartIcon.addEventListener("click", () => {
+        cartOverlay.classList.add("active");
+      });
+
+      closeBtn.addEventListener("click", () => {
+        cartOverlay.classList.remove("active");
+      });
+
+      cartOverlay.addEventListener("click", (e) => {
+        if (e.target === cartOverlay) {
+          cartOverlay.classList.remove("active");
+        }
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const alerts = document.querySelectorAll(".message-container");
+
+      alerts.forEach((alert) => {
+        setTimeout(() => {
+          alert.style.transition = "opacity 0.5s ease-out";
+          alert.style.opacity = "0";
+
+          setTimeout(() => {
+            alert.remove();
+          }, 500);
+        }, 5000);
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const preloader = document.getElementById("preloader");
+
+      // Always hide preloader on page load
+      preloader.style.display = "none";
+
+      function showPreloaderThenNavigate(e, url) {
+        e.preventDefault();
+        preloader.style.display = "flex";
+
+        setTimeout(() => {
+          window.location.href = url;
+        }, 1500);
+      }
+
+      document.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (
+            href &&
+            href !== "#" &&
+            !href.startsWith("javascript") &&
+            !this.hasAttribute("target")
+          ) {
+            showPreloaderThenNavigate(e, href);
+          }
+        });
+      });
+
+      document.querySelectorAll("form").forEach((form) => {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          preloader.style.display = "flex";
+
+          setTimeout(() => {
+            form.submit();
+          }, 1000);
+        });
+      });
+
+      // Hide preloader on browser back/forward navigation (bfcache restore)
+      window.addEventListener("pageshow", function (event) {
+        preloader.style.display = "none";
+      });
+
+      // Also cover manual popstate navigation
+      window.addEventListener("popstate", function () {
+        preloader.style.display = "none";
+      });
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const cartOverlay = document.getElementById("cartOverlay");
+      const cartIcon = document.getElementById("cartIcon");
+
+      if (!cartOverlay || !cartIcon) {
+        return;
+      }
+
+
+      /* =========================================
+         OPEN CART
+      ========================================= */
+
+      cartIcon.addEventListener("click", () => {
+
+        cartOverlay.classList.add("active");
+
+      });
+
+
+      /* =========================================
+         CLOSE CART
+      ========================================= */
+
+      cartOverlay.addEventListener("click", (e) => {
+
+        if (
+          e.target === cartOverlay ||
+          e.target.closest("#closeCart")
+        ) {
+
+          cartOverlay.classList.remove("active");
+
+        }
+
+      });
+
+
+      /* =========================================
+         REMOVE CART ITEM
+      ========================================= */
+
+      $(document)
+        .off("click", ".remove-cart-item")
+        .on("click", ".remove-cart-item", function (e) {
+
+          e.preventDefault();
+
+          const itemId = $(this).data("item-id");
+
+          $.ajax({
+
+            type: "POST",
+
+            url: "{% url 'orders:cart-delete' %}",
+
+            data: {
+
+              cart_id: itemId,
+
+              csrfmiddlewaretoken: "{{ csrf_token }}",
+
+              action: "post"
+
+            },
+
+            success: function (json) {
+
+              $("#cart-modal-content").html(json.html);
+
+              const cartCountElem =
+                document.getElementById("cart-count");
+
+              if (cartCountElem) {
+
+                cartCountElem.innerHTML =
+                  json.cart_count;
+
+              }
+
+            },
+
+            error: function (xhr, errmsg, err) {
+
+              console.log(
+                "Cart removal error:",
+                errmsg
+              );
+
+            }
+
+          });
+
+        });
+
+
+      /* =========================================
+         QUANTITY UPDATE
+      ========================================= */
+
+      $(document)
+        .off("click", ".qty-btn")
+        .on("click", ".qty-btn", function (e) {
+
+          e.preventDefault();
+
+          const button = $(this);
+
+          const action =
+            button.data("action");
+
+          const wrapper =
+            button.closest(".quantity-wrapper");
+
+          const input =
+            wrapper.find(".qty-input");
+
+          const cartId =
+            wrapper.data("item-id");
+
+          let currentQty =
+            parseInt(input.val());
+
+
+          if (
+            action === "increment" &&
+            currentQty < 5
+          ) {
+
+            currentQty += 1;
+
+          }
+
+          else if (
+            action === "decrement" &&
+            currentQty > 1
+          ) {
+
+            currentQty -= 1;
+
+          }
+
+          else {
+
+            return;
+
+          }
+
+
+          $.ajax({
+
+            type: "POST",
+
+            url: "{% url 'orders:cart-update' %}",
+
+            data: {
+
+              cart_id: cartId,
+
+              quantity: currentQty,
+
+              csrfmiddlewaretoken: "{{ csrf_token }}",
+
+              action: "post"
+
+            },
+
+            success: function (json) {
+
+              $("#cart-modal-content").html(json.html);
+
+              const cartCountElem =
+                document.getElementById("cart-count");
+
+              if (cartCountElem) {
+
+                cartCountElem.innerHTML =
+                  json.cart_count;
+
+              }
+
+            },
+
+            error: function (xhr, errmsg, err) {
+
+              console.log(
+                "Cart update error:",
+                errmsg
+              );
+
+            }
+
+          });
+
+        });
+
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      new Swiper(".popularSimsSwiper", {
+        slidesPerView: 2,
+        spaceBetween: 20,
+
+        navigation: {
+          nextEl: ".popular-sims-next",
+          prevEl: ".popular-sims-prev",
+        },
+
+        pagination: {
+          el: ".popular-sims-pagination",
+          clickable: true,
+        },
+
+        breakpoints: {
+          576: {
+            slidesPerView: 2,
+          },
+          992: {
+            slidesPerView: 4,
+          },
+        },
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggles = document.querySelectorAll(".mobile-footer-toggle");
+
+      toggles.forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const group = this.closest(".mobile-footer-group");
+
+          const isOpen = group.classList.contains("open");
+
+          /*
+           * Close all other sections
+           */
+
+          document
+            .querySelectorAll(".mobile-footer-group")
+            .forEach(function (item) {
+              item.classList.remove("open");
+
+              const button = item.querySelector(".mobile-footer-toggle");
+
+              if (button) {
+                button.setAttribute("aria-expanded", "false");
+              }
+            });
+
+          /*
+           * Open clicked section
+           */
+
+          if (!isOpen) {
+            group.classList.add("open");
+
+            this.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+    });
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+            AOS.init();
+    </script>
+
+</body>
+
+</html>

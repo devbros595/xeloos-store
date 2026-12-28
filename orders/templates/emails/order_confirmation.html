@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmed</title>
+</head>
+
+<body style="margin:0; padding:0; background:#f4f4f4; font-family:Arial,sans-serif;">
+
+    <div style="max-width:650px; margin:30px auto; background:#ffffff;">
+
+        <!-- HEADER -->
+        <div style="background:#7B1730; padding:30px; text-align:center;">
+            <h1 style="color:#ffffff; margin:0;">Xeloos</h1>
+            <p style="color:#ffffff; margin-bottom:0;">
+                Premium Global Connectivity
+            </p>
+        </div>
+
+        <!-- CONTENT -->
+        <div style="padding:30px; color:#333333;">
+
+            <h2 style="color:#228B55;">
+                Payment Confirmed!
+            </h2>
+
+            <p>Hello {{ customer_name }},</p>
+
+            <p>
+                Thank you for shopping with Xeloos.
+                Your payment has been successfully received
+                and your order is now confirmed.
+            </p>
+
+            <!-- ORDER DETAILS -->
+            <div style="background:#f8f8f8; padding:20px; margin:25px 0;">
+
+                <h3 style="margin-top:0;">Order Details</h3>
+
+                <p>
+                    <strong>Order Number:</strong>
+                    #{{ order.order_id }}
+                </p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ order.created_at|date:"M d, Y H:i" }}
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    {{ order.get_payment_method_display }}
+                </p>
+
+                <p>
+                    <strong>Payment Status:</strong>
+                    <span style="color:#228B55;">
+                        Paid
+                    </span>
+                </p>
+
+            </div>
+
+            <!-- ITEMS -->
+            <h3>Items Ordered</h3>
+
+            <table width="100%" cellpadding="10"
+                   cellspacing="0"
+                   style="border-collapse:collapse;">
+
+                <thead>
+                    <tr style="background:#f1f1f1;">
+                        <th align="left">Product</th>
+                        <th align="center">Qty</th>
+                        <th align="right">Price</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td style="border-bottom:1px solid #eeeeee;">
+                            {{ item.product_name }}
+                        </td>
+
+                        <td align="center"
+                            style="border-bottom:1px solid #eeeeee;">
+                            {{ item.quantity }}
+                        </td>
+
+                        <td align="right"
+                            style="border-bottom:1px solid #eeeeee;">
+                            ₦{{ item.product_price|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            <!-- TOTAL -->
+            <div style="background:#f8f8f8; padding:20px; margin-top:20px;">
+
+                <p>
+                    Delivery:
+                    <strong>
+                        ₦{{ order.delivery_fee|floatformat:2 }}
+                    </strong>
+                </p>
+
+                <h2 style="color:#7B1730;">
+                    Total Paid:
+                    ₦{{ order.total_price|floatformat:2 }}
+                </h2>
+
+            </div>
+
+            <!-- DELIVERY -->
+            <h3>Delivery Information</h3>
+
+            <p>
+                <strong>Delivery Method:</strong>
+                {{ order.delivery_method|default:"Digital Delivery" }}
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong><br>
+                {{ order.address }}<br>
+                {{ order.city }}, {{ order.state }}
+            </p>
+
+            <p>
+                We will keep you updated regarding your order
+                and delivery where applicable.
+            </p>
+
+            <hr style="border:0; border-top:1px solid #eeeeee; margin:30px 0;">
+
+            <p>
+                Thank you for choosing Xeloos.
+                We appreciate your business!
+            </p>
+
+            <p>
+                Best regards,<br>
+                <strong>The Xeloos Team</strong>
+            </p>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background:#222222; padding:20px; text-align:center;">
+
+            <p style="color:#ffffff; font-size:13px;">
+                © {% now "Y" %} Xeloos. All rights reserved.
+            </p>
+
+            <p style="color:#cccccc; font-size:12px;">
+                Premium Global Connectivity
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

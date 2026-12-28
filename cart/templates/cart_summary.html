@@ -1,0 +1,248 @@
+<style>
+    /* Styles for cart modal scroll */
+    .cart-wrapper {
+        max-height: 290px;
+        overflow-y: auto;
+        display: block;
+    }
+
+    .quantity-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #ccc;
+        border-radius: 2rem;
+        overflow: hidden;
+        max-width: 120px;
+        margin: 0 auto;
+        background-color: #f9f9f9;
+    }
+
+    .qty-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        background-color: transparent;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .qty-input:focus {
+        outline: none;
+        box-shadow: none;
+        border: none;
+    }
+
+    .qty-btn {
+        background-color: #e0e0e0;
+        border: none;
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .qty-btn:hover {
+        background-color: #d0d0d0;
+    }
+
+    .qty-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .summary-total {
+        font-size: 16px;
+        font-weight: 600;
+        color: rgb(0, 0, 0);
+    }
+</style>
+
+<div id="cart-modal-content">
+
+
+    {% if cart_items %}
+
+    <div class="cart-wrapper">
+
+        <table class="table table-striped">
+
+            <thead class="table-dark">
+
+                <tr style="font-size: 0.8rem;">
+
+                    <th scope="col" class="text-start">
+                        ITEM
+                    </th>
+
+                    <th scope="col" class="text-center">
+                        Quantity
+                    </th>
+
+                    <th scope="col" class="text-center">
+                        Price
+                    </th>
+
+                    <th scope="col"></th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in cart_items %}
+
+                <tr>
+
+                    <!-- ITEM -->
+
+                    <td class="d-flex align-items-center gap-3">
+
+                        {% if item.item.image %}
+
+                        <img src="{{ item.item.image.url }}" alt="{{ item.name }}" style="
+                            width: 40px;
+                            height: 40px;
+                            object-fit: cover;
+                            border-radius: 6px;
+                        ">
+
+                        {% endif %}
+
+                        <div>
+
+                            <span>
+                                {{ item.name }}
+                            </span>
+
+                            {% if item.type == "sim" %}
+
+                            <small class="d-block text-muted">
+                                Physical SIM
+                            </small>
+
+                            {% elif item.type == "product" %}
+
+                            <small class="d-block text-muted">
+                                {{ item.item.category.name }}
+                            </small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- QUANTITY -->
+
+                    <td class="text-center">
+
+                        <div class="quantity-wrapper" data-item-id="{{ item.cart_id }}">
+
+                            <button type="button" class="qty-btn minus" data-action="decrement" 
+                            {% if item.quantity <= 1 %}disabled{% endif %}>
+                                −
+                            </button>
+
+                            <input type="number" class="qty-input" value="{{ item.quantity }}" min="1" max="5" readonly>
+
+                            <button type="button" class="qty-btn plus" data-action="increment" 
+                            {% if item.quantity >= 5 %}disabled{% endif %}
+                                >
+                                +
+                            </button>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- PRICE -->
+
+                    <td class="text-center">
+
+                        ₦{{ item.total_price|floatformat:2 }}
+
+                    </td>
+
+
+                    <!-- REMOVE -->
+
+                    <td>
+
+                        <div class="summary-remove-btn">
+
+                            <i class="fa-solid fa-trash-can remove-cart-item" data-item-id="{{ item.cart_id }}" style="
+                                color: #ff0000;
+                                cursor: pointer;
+                            "></i>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        <!-- TOTAL -->
+
+        <div class="cart-total d-flex justify-content-between px-3 mt-3">
+
+            <strong>
+                Total:
+            </strong>
+
+            <span>
+                ₦{{ cart_total|floatformat:2 }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHECKOUT -->
+
+    <div class="checkout d-flex justify-content-center align-items-center mt-3">
+
+        <a href="{% url 'orders:checkout' %}" class="checkout-btn text-decoration-none">
+            Proceed to checkout
+        </a>
+
+    </div>
+
+
+    {% else %}
+
+    <!-- EMPTY CART -->
+
+    <div class="cart-content d-flex justify-content-center align-items-center gap-3 py-3">
+
+        <i class="fa-solid fa-triangle-exclamation fa-shake"></i>
+
+        <span>
+            Empty cart, add some items!
+        </span>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
